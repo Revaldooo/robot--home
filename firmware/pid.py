@@ -8,4 +8,8 @@ class PIDController:
 
     def compute(self, setpoint: float, measured: float, dt: float) -> float:
         error = setpoint - measured
-        return self.kp * error
+        self.integral += error * dt
+        derivative = (error - self.prev_error) / dt
+        self.prev_error = error
+        return (self.kp * error) + (self.ki * self.integral) + (self.kd * derivative)
+    
